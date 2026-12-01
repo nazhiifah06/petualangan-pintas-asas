@@ -56,3 +56,70 @@ body{font-size:17px;line-height:1.6}
 }
 .bucket-button.invite{background:#eaf8f1;border-color:#bcebd5;color:#246b50}
 .bucket-button.not-invite{background:#fff3e7;border-color:#f6d4b2;color:#8b5528}
+
+
+/* Pembaruan: bacaan tampil sebelum pertanyaan dan jawaban lebih jelas */
+.reading-snippet {
+  margin: 16px 0 20px;
+  padding: 17px 19px;
+  background: linear-gradient(135deg, #f0f7ff, #f8f4ff);
+  border: 1px solid #dce7ff;
+  border-left: 6px solid #7666f2;
+  border-radius: 17px;
+  color: #383653;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.reading-snippet strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #6257c9;
+  font-size: 15px;
+}
+.reading-snippet p { margin: 0; }
+.choice-button.correct {
+  border: 2px solid #16a34a !important;
+  background: #dcfce7 !important;
+  color: #14532d !important;
+  box-shadow: 0 0 0 3px rgba(34,197,94,.13);
+}
+.choice-button.correct .choice-letter {
+  background: #16a34a !important;
+  color: #fff !important;
+}
+.choice-button.correct::after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+}
+.choice-button.wrong {
+  border: 2px solid #fb7185 !important;
+  background: #fff1f2 !important;
+  color: #9f1239 !important;
+}
+.choice-button.wrong .choice-letter {
+  background: #fb7185 !important;
+  color: #fff !important;
+}
+.bucket-button.answer-correct {
+  border: 2px solid #16a34a !important;
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+.bucket-button.answer-wrong {
+  border: 2px solid #fb7185 !important;
+  background: #fff1f2 !important;
+  color: #9f1239 !important;
+}
+@media(max-width:760px) {
+  .reading-snippet { font-size: 15px; padding: 14px; }
+}
