@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6d5dfc" />
+  <meta name="description" content="Game belajar ASAS kelas 3 SD: Bahasa Indonesia dan Pendidikan Pancasila." />
+  <title>Petualangan Pintar — ASAS Kelas 3</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" id="brandHome" aria-label="Kembali ke beranda">
+        <span class="brand-mark">✦</span>
+        <span>Ruang Pintar <small>ASAS KELAS 3</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="top-pill">🌈 Belajar jadi petualangan</span>
+        <button class="icon-button" id="homeButton" title="Beranda" aria-label="Beranda">⌂</button>
+      </div>
+    </header>
+
+    <section id="screen-home" class="screen active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">✨ SIAP-SIAP JADI JUARA</span>
+          <h1>Petualangan<br /><em>Pintar!</em></h1>
+          <p>Kerjakan soal dulu, lalu buka misi permainan. Kumpulkan bintang di setiap tantangan!</p>
+          <button class="primary-button" id="startButton">Mulai petualangan <span>→</span></button>
+          <div class="hero-meta"><span>📚 2 mata pelajaran</span><span>⭐ Misi seru</span><span>🏆 Hadiah bintang</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi buku dan perlengkapan belajar">
+          <div class="sunburst">✦</div>
+          <div class="floating-star star-a">⭐</div>
+          <div class="floating-star star-b">✨</div>
+          <div class="book-stack"><div class="book book-purple">PINTAR!</div><div class="book book-yellow">BELAJAR</div><div class="book book-blue">ASAS</div></div>
+          <div class="pencil">✏️</div>
+          <div class="mascot">🦊</div>
+          <div class="hero-cloud cloud-a"></div><div class="hero-cloud cloud-b"></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">HARI INI KITA BELAJAR</span><h2>Dua misi, satu juara!</h2></div>
+        <span class="mini-tag">Kelas 3 SD</span>
+      </div>
+      <div class="subject-preview-grid">
+        <article class="subject-preview bahasa-preview">
+          <div class="subject-emoji">📖</div><div><h3>Bahasa Indonesia</h3><p>Jelajahi cerita, kata, fakta, dan pesan moral.</p></div><span class="preview-arrow">↗</span>
+        </article>
+        <article class="subject-preview pancasila-preview">
+          <div class="subject-emoji">🤝</div><div><h3>Pendidikan Pancasila</h3><p>Bangun lingkungan rukun, tertib, dan saling menghargai.</p></div><span class="preview-arrow">↗</span>
+        </article>
+      </div>
+      <div class="how-card"><span class="how-icon">💡</span><div><strong>Aturan main hari ini</strong><p>Selesaikan dulu soal pilihan ganda ABC di lembar latihan bersama guru. Setelah kedua mata pelajaran selesai, permainan akan terbuka.</p></div></div>
+    </section>
+
+    <section id="screen-gate" class="screen">
+      <div class="page-heading"><span class="eyebrow">LANGKAH PERTAMA</span><h1>Soal ABC sudah selesai?</h1><p>Centang kedua mata pelajaran setelah selesai dikerjakan di lembar latihan.</p></div>
+      <div class="gate-list">
+        <label class="gate-item bahasa-gate"><input type="checkbox" id="doneBahasa"><span class="fake-check">✓</span><span class="gate-icon">📖</span><span class="gate-text"><strong>Bahasa Indonesia</strong><small>Soal pilihan ganda ABC sudah dikerjakan</small></span><span class="gate-status" id="statusBahasa">Belum</span></label>
+        <label class="gate-item pancasila-gate"><input type="checkbox" id="donePancasila"><span class="fake-check">✓</span><span class="gate-icon">🤝</span><span class="gate-text"><strong>Pendidikan Pancasila</strong><small>Soal pilihan ganda ABC sudah dikerjakan</small></span><span class="gate-status" id="statusPancasila">Belum</span></label>
+      </div>
+      <div class="gate-note">🧑‍🏫 <span>Guru boleh membantu mengecek jawaban sebelum membuka permainan.</span></div>
+      <button class="primary-button full-button" id="unlockButton" disabled>Buka permainan <span>🔒</span></button>
+      <button class="text-button" id="backHome">← Kembali ke beranda</button>
+    </section>
+
+    <section id="screen-subjects" class="screen">
+      <div class="page-heading"><span class="eyebrow">PILIH PETUALANGAN</span><h1>Mau main yang mana?</h1><p>Pilih satu misi. Kamu bisa memainkan keduanya!</p></div>
+      <div class="mission-grid">
+        <button class="mission-card bahasa-mission" data-subject="bahasa">
+          <div class="mission-art">🕵️‍♀️<span>🔍</span><i>⭐</i></div>
+          <div class="mission-body"><span class="mission-label">MISI 01</span><h2>Detektif Kata</h2><p>Temukan petunjuk dalam bacaan dan kumpulkan harta karun kata.</p><div class="mission-footer"><span>6 tantangan</span><b>Mulai →</b></div></div>
+        </button>
+        <button class="mission-card pancasila-mission" data-subject="pancasila">
+          <div class="mission-art">🏡<span>🌳</span><i>🤝</i></div>
+          <div class="mission-body"><span class="mission-label">MISI 02</span><h2>Kampung Rukun</h2><p>Bantu warga menjaga aturan, memahami hak, dan bekerja sama.</p><div class="mission-footer"><span>8 tantangan</span><b>Mulai →</b></div></div>
+        </button>
+      </div>
+      <div class="teacher-tip">⭐ <strong>Tips:</strong> Minta anak menjelaskan alasan jawabannya. Bukan hanya memilih jawaban yang benar.</div>
+      <button class="text-button" id="backGate">← Kembali</button>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <div class="game-topline"><button class="back-chip" id="exitGame">← Pilih misi</button><span class="game-subject-label" id="gameSubjectLabel">Misi</span><span class="score-chip">⭐ <b id="liveScore">0</b></span></div>
+      <div class="game-progress-wrap"><div class="game-progress"><span id="gameProgressBar"></span></div><small id="gameProgressText">Tantangan 1 dari 6</small></div>
+      <div class="game-card" id="gameCard"></div>
+      <div class="game-feedback" id="gameFeedback" aria-live="polite"></div>
+      <div class="game-controls"><button class="secondary-button" id="hintButton">💡 Petunjuk</button><button class="primary-button" id="checkButton" disabled>Periksa jawaban <span>→</span></button></div>
+    </section>
+
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="confetti-icon" id="resultEmoji">🏆</div>
+        <span class="eyebrow">MISI SELESAI!</span>
+        <h1 id="resultTitle">Hebat sekali!</h1>
+        <p id="resultMessage">Kamu berhasil menyelesaikan tantangan.</p>
+        <div class="result-stars" id="resultStars">⭐⭐⭐</div>
+        <div class="result-score"><strong id="finalScore">0</strong><span>poin</span></div>
+        <div class="result-stats"><div><strong id="correctCount">0</strong><small>Jawaban tepat</small></div><div><strong id="challengeCount">6</strong><small>Total soal</small></div><div><strong id="accuracyCount">0%</strong><small>Ketepatan</small></div></div>
+        <div class="result-actions"><button class="primary-button" id="replayButton">Main lagi ↻</button><button class="secondary-button" id="chooseOtherButton">Pilih misi lain</button></div>
+      </div>
+      <div class="teacher-note-result">🧑‍🏫 <span><strong>Catatan guru:</strong> Minta anak menceritakan satu hal baru yang ia pelajari dari permainan ini.</span></div>
+    </section>
+
+    <footer class="footer"><span>🌟 Ruang Pintar</span><span>Belajar • Bermain • Bertumbuh</span></footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
