@@ -13,7 +13,7 @@ let hintUsed = false;
 let completed = { bahasa: false, pancasila: false };
 
 // ========================================
-// BUNYI JAWABAN BENAR
+// BUNYI KEMENANGAN
 // ========================================
 
 function playCorrectSound() {
@@ -31,9 +31,8 @@ function playCorrectSound() {
       const gain = audio.createGain();
       const start = startAt + index * 0.12;
 
-      oscillator.type = "sine";
+      oscillator.type = 'sine';
       oscillator.frequency.setValueAtTime(frequency, start);
-
       gain.gain.setValueAtTime(0.0001, start);
       gain.gain.exponentialRampToValueAtTime(0.13, start + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
@@ -47,7 +46,7 @@ function playCorrectSound() {
     window.setTimeout(() => audio.close(), 850);
   };
 
-  if (audio.state === "suspended") {
+  if (audio.state === 'suspended') {
     audio.resume().then(playNotes).catch(() => audio.close());
   } else {
     playNotes();
@@ -55,21 +54,21 @@ function playCorrectSound() {
 }
 
 // ========================================
-// STYLE JAWABAN HIJAU DAN MERAH
+// STYLE JAWABAN DAN BACAAN
 // ========================================
 
 function installAnswerFeedbackStyles() {
-  if (document.getElementById("answer-feedback-styles")) return;
+  if (document.getElementById('answer-feedback-styles')) return;
 
-  const style = document.createElement("style");
-  style.id = "answer-feedback-styles";
+  const style = document.createElement('style');
+  style.id = 'answer-feedback-styles';
 
   style.textContent = `
     .choice-button.correct {
       border: 2px solid #16a34a !important;
-      background: linear-gradient(135deg, #dcfce7, #f0fdf4) !important;
+      background: #dcfce7 !important;
       color: #14532d !important;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, .13);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.13);
       animation: answerPop .35s ease;
     }
 
@@ -108,7 +107,6 @@ function installAnswerFeedbackStyles() {
       border: 2px solid #16a34a !important;
       background: #dcfce7 !important;
       color: #166534 !important;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, .12);
     }
 
     .bucket-button.answer-wrong {
@@ -117,18 +115,27 @@ function installAnswerFeedbackStyles() {
       color: #9f1239 !important;
     }
 
-    .sequence-choice.correct-sequence {
-      border: 2px solid #16a34a !important;
-      background: #dcfce7 !important;
-      color: #166534 !important;
+    .reading-snippet {
+      margin: 16px 0 20px;
+      padding: 17px 19px;
+      background: linear-gradient(135deg,#f0f7ff,#f8f4ff);
+      border: 1px solid #dce7ff;
+      border-left: 6px solid #7666f2;
+      border-radius: 17px;
+      color: #383653;
+      font-size: 17px;
+      line-height: 1.7;
     }
 
-    .game-feedback.good {
-      color: #166534;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 12px;
-      padding: 10px 13px;
+    .reading-snippet strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #6257c9;
+      font-size: 15px;
+    }
+
+    .reading-snippet p {
+      margin: 0;
     }
 
     @keyframes answerPop {
@@ -136,22 +143,35 @@ function installAnswerFeedbackStyles() {
       55% { transform: scale(1.025); }
       100% { transform: scale(1); }
     }
+
+    @media(max-width:760px) {
+      .reading-snippet {
+        font-size: 15px;
+        padding: 14px;
+      }
+    }
   `;
 
   document.head.appendChild(style);
 }
 
 // ========================================
-// DATA SOAL DAN PERMAINAN
+// DATA SOAL
 // ========================================
 
 const missions = {
+
+  // ======================================
+  // BAHASA INDONESIA
+  // ======================================
+
   bahasa: {
     title: 'Detektif Kata',
     label: 'BAHASA INDONESIA',
     emoji: '🕵️‍♀️',
 
     steps: [
+
       {
         stage:'quiz',
         type:'choice',
@@ -198,7 +218,12 @@ const missions = {
         passage:'Ibu menyiram tanaman di halaman setiap pagi.',
         scene:'👩🏻‍🌾 💧 🪴',
         sceneLabel:'Ibu sedang menyiram tanaman',
-        options:['Ibu','Menyiram','Tanaman','Halaman'],
+        options:[
+          'Ibu',
+          'Menyiram',
+          'Tanaman',
+          'Halaman'
+        ],
         answer:1,
         explain:'Hebat! “Menyiram” menunjukkan kegiatan yang dilakukan Ibu.',
         hint:'Kata kerja menjelaskan apa yang sedang dilakukan seseorang.'
@@ -406,137 +431,192 @@ const missions = {
     ]
   },
 
+  // ======================================
+  // PENDIDIKAN PANCASILA
+  // 10 SOAL DENGAN BACAAN TERLEBIH DAHULU
+  // ======================================
+
   pancasila: {
     title: 'Kampung Rukun',
     label: 'PENDIDIKAN PANCASILA',
     emoji: '🏡',
 
-    intro: 'Bantu warga membangun kampung yang rukun. Selesaikan misi tentang keberagaman, denah, aturan, hak, dan kewajiban.',
+    intro: 'Selesaikan 10 tantangan tentang identitas, keberagaman, lingkungan, aturan, hak, dan kewajiban.',
 
     steps: [
-      {
-        type:'choice',
-        kicker:'MISI 1 • MENGHARGAI PERBEDAAN',
-        title:'Ardi dan Lina adalah teman.',
-        desc:'Ardi berasal dari suku Jawa dan beragama Islam. Lina berasal dari suku Batak dan beragama Kristen. Apa sikap yang tepat?',
-        options:[
-          'Menolak bermain bersama Lina',
-          'Tetap berteman dan saling menghormati',
-          'Memaksa Lina mengikuti agama Ardi'
-        ],
-        answer:1,
-        explain:'Tepat! Kita tetap berteman dan menghormati perbedaan suku serta agama.',
-        hint:'Perbedaan bukan alasan untuk menjauhi teman.'
-      },
 
       {
         type:'choice',
-        kicker:'MISI 2 • MAKHLUK SOSIAL',
-        title:'Mengapa manusia disebut makhluk sosial?',
-        desc:'Pilih jawaban yang paling tepat.',
+        kicker:'SOAL 1 • IDENTITAS DIRI',
+        passage:'Dinda memperkenalkan dirinya kepada teman baru. Ia menyebutkan nama lengkap, usia, tempat tinggal, dan kegemarannya. Teman-temannya jadi lebih mudah mengenal Dinda.',
+        scene:'👧🏻 🪪 🌟',
+        sceneLabel:'Dinda sedang memperkenalkan diri',
+        title:'Apa manfaat Dinda menyampaikan identitas dirinya?',
         options:[
-          'Karena manusia tidak membutuhkan siapa pun',
-          'Karena manusia membutuhkan bantuan orang lain dan dapat bekerja sama',
-          'Karena manusia harus selalu bekerja sendiri'
-        ],
-        answer:1,
-        explain:'Benar! Manusia saling membutuhkan dan hidup berdampingan dengan orang lain.',
-        hint:'Pikirkan kegiatan gotong royong dan saling membantu.'
-      },
-
-      {
-        type:'choice',
-        kicker:'MISI 3 • LINGKUNGAN TEMPAT TINGGAL',
-        title:'Susun wilayah dari kecil ke besar!',
-        desc:'Pilih urutan wilayah tempat tinggal yang benar.',
-        options:[
-          'RT → RW → desa/kelurahan → kecamatan',
-          'Kecamatan → RW → RT → desa',
-          'RW → RT → kecamatan → desa'
+          'Membantu orang lain mengenal dirinya',
+          'Membuat dirinya tidak membutuhkan teman',
+          'Membuatnya boleh mengejek orang lain',
+          'Menjadikannya lebih hebat daripada teman-temannya'
         ],
         answer:0,
-        explain:'Tepat! Urutannya dimulai dari RT, RW, desa/kelurahan, lalu kecamatan.',
-        hint:'Mulai dari lingkungan yang paling dekat dengan rumah.'
+        explain:'Benar! Identitas diri membantu orang lain mengetahui dan mengenal diri kita.',
+        hint:'Pikirkan tujuan seseorang menyebutkan nama, usia, dan kegemarannya.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 2 • MENGHARGAI PERBEDAAN',
+        passage:'Ardi berasal dari suku Jawa dan beragama Islam. Lina berasal dari suku Batak dan beragama Kristen. Mereka mendapat tugas kelompok yang harus diselesaikan bersama.',
+        scene:'👦🏻 🤝 👧🏻',
+        sceneLabel:'Ardi dan Lina bekerja sama',
+        title:'Tindakan apa yang paling tepat dilakukan Ardi?',
+        options:[
+          'Meminta Lina mengikuti kebiasaan Ardi',
+          'Memilih teman kelompok yang sukunya sama',
+          'Bekerja sama dan menghormati perbedaan Lina',
+          'Tidak mengajak Lina karena agamanya berbeda'
+        ],
+        answer:2,
+        explain:'Tepat! Perbedaan suku dan agama tidak menghalangi kita untuk berteman dan bekerja sama.',
+        hint:'Perbedaan bukan alasan untuk menjauhi atau membeda-bedakan teman.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 3 • MANUSIA SEBAGAI MAKHLUK SOSIAL',
+        passage:'Kelas 3 mendapat tugas membuat hiasan untuk ruang kelas. Nia menyiapkan kertas, Danu menggunting pola, dan Sari menempelkan hasilnya. Mereka saling membantu sampai pekerjaan selesai.',
+        scene:'✂️ 🎨 🤝',
+        sceneLabel:'Anak-anak menyelesaikan tugas bersama',
+        title:'Perilaku apa yang menunjukkan bahwa manusia adalah makhluk sosial?',
+        options:[
+          'Mengerjakan semua tugas sendiri dan menolak bantuan',
+          'Saling membutuhkan serta bekerja sama',
+          'Menghindari teman ketika mendapat tugas',
+          'Menyerahkan seluruh pekerjaan kepada satu orang'
+        ],
+        answer:1,
+        explain:'Hebat! Manusia disebut makhluk sosial karena saling membutuhkan dan dapat bekerja sama.',
+        hint:'Perhatikan bagaimana anak-anak membagi tugas dan saling membantu.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 4 • PEMIMPIN LINGKUNGAN',
+        passage:'Warga dari beberapa RT ingin mengadakan kerja bakti bersama. Mereka perlu menyampaikan rencana tersebut kepada orang yang memimpin dan mengoordinasikan lingkungan RW.',
+        scene:'🏘️ 🗣️ 👨🏻‍💼',
+        sceneLabel:'Warga sedang bermusyawarah',
+        title:'Kepada siapa warga dapat menyampaikan rencana tersebut?',
+        options:[
+          'Kepala sekolah',
+          'Ketua RW',
+          'Camat',
+          'Ketua kelas'
+        ],
+        answer:1,
+        explain:'Benar! Ketua RW memimpin dan mengoordinasikan warga dalam satu wilayah RW.',
+        hint:'Wilayah RW terdiri atas beberapa RT.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 5 • SUSUNAN WILAYAH',
+        passage:'Rafa sedang belajar mengenal lingkungan tempat tinggalnya. Gurunya menjelaskan bahwa wilayah tempat tinggal tersusun dari lingkungan kecil menuju wilayah yang lebih luas.',
+        scene:'🏠 🏘️ 🏙️',
+        sceneLabel:'Mengenal lingkungan tempat tinggal',
+        title:'Urutan wilayah dari yang paling kecil hingga lebih luas adalah ...',
+        options:[
+          'RT → RW → desa/kelurahan → kecamatan',
+          'RW → RT → kecamatan → desa/kelurahan',
+          'Kecamatan → RT → RW → desa/kelurahan',
+          'Desa/kelurahan → kecamatan → RT → RW'
+        ],
+        answer:0,
+        explain:'Tepat! Urutannya adalah RT, RW, desa atau kelurahan, kemudian kecamatan.',
+        hint:'Mulailah dari lingkungan tetangga yang paling dekat dengan rumah.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 6 • GOTONG ROYONG',
+        passage:'Pada hari Minggu, warga berkumpul membersihkan selokan yang tersumbat. Ada yang menyapu, mengangkat sampah, dan mengumpulkan daun kering. Semua warga ikut membantu sesuai kemampuannya.',
+        scene:'🧹 🏡 🌳',
+        sceneLabel:'Warga membersihkan lingkungan bersama',
+        title:'Apa manfaat utama kegiatan yang dilakukan warga?',
+        options:[
+          'Pekerjaan menjadi tanggung jawab ketua RT saja',
+          'Warga tidak perlu menjaga kebersihan lagi',
+          'Pekerjaan lebih ringan dan lingkungan menjadi bersih',
+          'Setiap warga dapat menghindari tugasnya'
+        ],
+        answer:2,
+        explain:'Betul! Gotong royong meringankan pekerjaan dan membuat lingkungan lebih bersih.',
+        hint:'Bayangkan jika pekerjaan membersihkan selokan dilakukan bersama-sama.'
       },
 
       {
         type:'map',
-        kicker:'MISI 4 • MEMBACA DENAH',
-        title:'Bantu warga menemukan tempat!',
-        desc:'Perhatikan denah kampung. Bangunan yang tepat di sebelah timur Taman adalah ...',
-        answer:'Masjid',
-        explain:'Benar! Pada denah, Masjid berada di sebelah kanan atau timur Taman.',
-        hint:'Timur berada di sebelah kanan jika utara berada di atas.'
+        kicker:'SOAL 7 • MEMBACA DENAH',
+        passage:'Perhatikan denah Kampung Rukun. Pada baris atas, Taman berada di sebelah kiri Sekolah dan Masjid berada di sebelah kanan Sekolah. Arah utara ditunjukkan ke bagian atas denah.',
+        scene:'🧭 🏫 🌳',
+        sceneLabel:'Arah mata angin membantu membaca denah',
+        title:'Bangunan yang terletak tepat di sebelah timur Taman adalah ...',
+        answer:'Sekolah',
+        explain:'Benar! Sekolah berada di sebelah timur Taman. Timur berada di sebelah kanan jika utara berada di atas.',
+        hint:'Timur berada di sebelah kanan. Perhatikan bangunan yang tepat di kanan Taman.'
       },
 
       {
         type:'choice',
-        kicker:'MISI 5 • KERJA SAMA WARGA',
-        title:'Warga ingin selokan bersih.',
-        desc:'Kegiatan apa yang menunjukkan kerja sama antarwarga?',
+        kicker:'SOAL 8 • ATURAN TERTULIS',
+        passage:'Di dekat pintu kelas terdapat papan berisi tata tertib. Tulisan di papan itu antara lain datang tepat waktu, menjaga kebersihan, dan memakai seragam sesuai ketentuan.',
+        scene:'🏫 📋 ✏️',
+        sceneLabel:'Tata tertib dipasang di sekolah',
+        title:'Mengapa tata tertib pada papan tersebut termasuk aturan tertulis?',
         options:[
-          'Bergotong royong membersihkan selokan',
-          'Membuang sampah di depan rumah tetangga',
-          'Mengganggu tetangga yang beristirahat'
-        ],
-        answer:0,
-        explain:'Bagus! Gotong royong adalah contoh kerja sama antarwarga.',
-        hint:'Pilih kegiatan yang dilakukan bersama untuk kebaikan lingkungan.'
-      },
-
-      {
-        type:'choice',
-        kicker:'MISI 6 • ATURAN TERTULIS',
-        title:'Manakah contoh aturan tertulis?',
-        desc:'Pilih aturan yang ditulis dan dapat dibaca oleh siswa.',
-        options:[
-          'Tata tertib sekolah yang ditempel di dinding',
-          'Kebiasaan menyapa tetangga',
-          'Kebiasaan mengucapkan terima kasih'
-        ],
-        answer:0,
-        explain:'Benar! Tata tertib sekolah merupakan aturan tertulis.',
-        hint:'Cari aturan yang dibuat dalam bentuk tulisan.'
-      },
-
-      {
-        type:'classify',
-        kicker:'MISI 7 • HAK ATAU KEWAJIBAN',
-        title:'Pasangkan dengan tepat!',
-        desc:'Pilih apakah pernyataan pada kartu termasuk hak atau kewajiban.',
-        items:[
-          {
-            text:'Mendapat pelajaran dari guru.',
-            kind:'right',
-            why:'Mendapat pelajaran merupakan hak siswa.'
-          },
-          {
-            text:'Melaksanakan piket kelas.',
-            kind:'duty',
-            why:'Piket kelas merupakan kewajiban siswa.'
-          },
-          {
-            text:'Mendapat lingkungan yang aman.',
-            kind:'right',
-            why:'Lingkungan aman dan nyaman merupakan hak.'
-          }
-        ],
-        hint:'Hak adalah sesuatu yang kita terima. Kewajiban adalah sesuatu yang harus dilakukan.'
-      },
-
-      {
-        type:'choice',
-        kicker:'MISI 8 • ATURAN SEKOLAH',
-        title:'Bel masuk sekolah sudah berbunyi.',
-        desc:'Apa yang sebaiknya dilakukan siswa?',
-        options:[
-          'Tetap bermain di halaman',
-          'Segera masuk kelas dengan tertib',
-          'Berlari keluar dari sekolah'
+          'Karena hanya disampaikan melalui kebiasaan',
+          'Karena dibuat dan dapat dibaca dalam bentuk tulisan',
+          'Karena hanya berlaku ketika kepala sekolah hadir',
+          'Karena setiap siswa boleh mengubahnya sendiri'
         ],
         answer:1,
-        explain:'Hebat! Mematuhi aturan membuat kegiatan belajar tertib dan nyaman.',
-        hint:'Pilih tindakan yang menunjukkan kepatuhan pada aturan sekolah.'
+        explain:'Tepat! Aturan tertulis dibuat dalam bentuk tulisan sehingga dapat dibaca dan diketahui.',
+        hint:'Perhatikan bahwa aturan tersebut tercantum pada sebuah papan.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 9 • MEMATUHI ATURAN',
+        passage:'Saat jam istirahat selesai, Rani melihat bungkus makanan di lantai kelas. Tidak ada guru di ruangan itu. Rani tetap mengambil bungkus tersebut dan membuangnya ke tempat sampah.',
+        scene:'👧🏻 🗑️ 🌱',
+        sceneLabel:'Rani menjaga kebersihan kelas',
+        title:'Sikap Rani menunjukkan bahwa ia ...',
+        options:[
+          'Mematuhi aturan hanya saat diawasi',
+          'Menjaga kebersihan karena takut dimarahi teman',
+          'Memahami bahwa menaati aturan adalah tanggung jawab',
+          'Ingin menghindari kegiatan belajar'
+        ],
+        answer:2,
+        explain:'Hebat! Aturan perlu dipatuhi dengan kesadaran, bukan hanya ketika ada orang yang mengawasi.',
+        hint:'Rani tetap melakukan hal yang benar meskipun tidak ada guru.'
+      },
+
+      {
+        type:'choice',
+        kicker:'SOAL 10 • HAK DAN KEWAJIBAN',
+        passage:'Saat pelajaran berlangsung, guru menjelaskan materi dan memberi kesempatan kepada Rani untuk bertanya. Rani mendengarkan penjelasan dengan tertib dan mengerjakan tugas yang diberikan.',
+        scene:'👩🏻‍🏫 📚 🙋🏻‍♀️',
+        sceneLabel:'Kegiatan belajar di dalam kelas',
+        title:'Manakah pasangan hak dan kewajiban Rani yang sesuai dengan cerita?',
+        options:[
+          'Hak: mengganggu teman. Kewajiban: bermain saat guru menjelaskan.',
+          'Hak: memperoleh pelajaran. Kewajiban: mendengarkan guru dan mengerjakan tugas.',
+          'Hak: meninggalkan kelas. Kewajiban: meminta teman mengerjakan tugas.',
+          'Hak: tidak mengikuti pelajaran. Kewajiban: menerima hadiah.'
+        ],
+        answer:1,
+        explain:'Luar biasa! Mendapat pelajaran merupakan hak siswa, sedangkan mendengarkan guru dan mengerjakan tugas merupakan kewajiban.',
+        hint:'Hak adalah sesuatu yang kita terima. Kewajiban adalah sesuatu yang harus kita lakukan.'
       }
     ]
   }
@@ -548,8 +628,7 @@ const missions = {
 
 function showScreen(name){
   screens.forEach(s => {
-    const screen = $(`#screen-${s}`);
-    if (screen) screen.classList.toggle('active', s === name);
+    $(`#screen-${s}`).classList.toggle('active', s === name);
   });
 
   window.scrollTo({top:0,behavior:'smooth'});
@@ -589,6 +668,7 @@ function startMission(subject){
 
 // ========================================
 // TAMPILKAN SOAL
+// BACAAAN SELALU DI ATAS PERTANYAAN
 // ========================================
 
 function renderStep(){
@@ -624,7 +704,7 @@ function renderStep(){
     ? `Soal ${quizIndex} dari 10`
     : (isBonus
       ? `Game bonus ${bonusIndex} dari ${phaseTotal}`
-      : `Misi ${currentStep + 1} dari ${mission.steps.length}`);
+      : `Soal ${currentStep + 1} dari ${mission.steps.length}`);
 
   $('#gameFeedback').textContent = '';
   $('#gameFeedback').className = 'game-feedback';
@@ -640,49 +720,56 @@ function renderStep(){
 
   let html = '';
 
+  // Ilustrasi.
   if (step.scene) {
     html += `
       <div class="kid-scene">
         <div class="kid-scene-emoji">${step.scene}</div>
-        <div class="kid-scene-caption">${step.sceneLabel || 'Ayo belajar sambil bermain!'}</div>
+        <div class="kid-scene-caption">
+          ${step.sceneLabel || 'Ayo belajar sambil bermain!'}
+        </div>
         <span class="scene-sparkle sparkle-one">✦</span>
         <span class="scene-sparkle sparkle-two">★</span>
       </div>
     `;
   }
 
-  html += `
-    <span class="challenge-kicker">${step.kicker}</span>
-    <h2 class="challenge-title">${step.title}</h2>
-  `;
-
+  // BACAAAN DITAMPILKAN TERLEBIH DAHULU.
   if (step.passage) {
     html += `
       <div class="reading-snippet">
-        <strong>📖 Bacaan singkat</strong>
+        <strong>📖 BACAAN TERLEBIH DAHULU</strong>
         <p>${step.passage}</p>
       </div>
     `;
   }
 
+  // PERTANYAAN MUNCUL SETELAH BACAAN.
+  html += `
+    <span class="challenge-kicker">${step.kicker || ''}</span>
+    <h2 class="challenge-title">${step.title}</h2>
+  `;
+
   if (step.desc) {
     html += `<p class="challenge-desc">${step.desc}</p>`;
   }
 
-  if(step.type === 'choice'){
+  // PILIHAN GANDA.
+  if (step.type === 'choice') {
     html += `
       <div class="choice-grid">
-        ${step.options.map((o,i) => `
-          <button class="choice-button" data-choice="${i}">
-            <span class="choice-letter">${'ABCD'[i]}</span>
-            <span>${o}</span>
+        ${step.options.map((option, index) => `
+          <button class="choice-button" data-choice="${index}">
+            <span class="choice-letter">${'ABCD'[index]}</span>
+            <span>${option}</span>
           </button>
         `).join('')}
       </div>
     `;
   }
 
-  else if(step.type === 'classify'){
+  // GAME KLASIFIKASI.
+  else if (step.type === 'classify') {
     const firstLabel = step.labels
       ? step.labels[0]
       : (currentSubject === 'bahasa' ? '🔎 Fakta' : '🎁 Hak');
@@ -720,32 +807,35 @@ function renderStep(){
     `;
   }
 
-  else if(step.type === 'sequence'){
+  // GAME MENYUSUN CERITA.
+  else if (step.type === 'sequence') {
     html += `
       <div class="sequence-list">
-        ${step.items.map((o,i) => `
-          <button class="sequence-choice" data-sequence="${i}">
-            <span class="sequence-num">${i+1}</span>
-            <span>${o}</span>
+        ${step.items.map((item, index) => `
+          <button class="sequence-choice" data-sequence="${index}">
+            <span class="sequence-num">${index + 1}</span>
+            <span>${item}</span>
           </button>
         `).join('')}
       </div>
 
       <div class="sequence-result" id="sequenceResult">
-        Urutan pilihan: belum ada. Ketuk 3 kartu sesuai urutan cerita.
+        Urutan pilihan: belum ada. Ketuk kartu sesuai urutan cerita.
       </div>
     `;
   }
 
-  else if(step.type === 'map'){
+  // GAME MEMBACA DENAH.
+  else if (step.type === 'map') {
     html += `
-      <div class="map-board">
+      <div class="map-board" aria-label="Denah Kampung Rukun">
+
         <div class="map-cell">
-          <span><span class="map-emoji">🏫</span>Sekolah</span>
+          <span><span class="map-emoji">🌳</span>Taman</span>
         </div>
 
         <div class="map-cell highlight">
-          <span><span class="map-emoji">🌳</span>Taman</span>
+          <span><span class="map-emoji">🏫</span>Sekolah</span>
         </div>
 
         <div class="map-cell">
@@ -763,15 +853,18 @@ function renderStep(){
         <div class="map-cell">
           <span><span class="map-emoji">🏥</span>Puskesmas</span>
         </div>
+
       </div>
 
-      <p class="map-caption">⬆️ Utara di atas • Timur di kanan</p>
+      <p class="map-caption">
+        ⬆️ Utara di atas • Timur di kanan • Barat di kiri
+      </p>
 
       <div class="choice-grid" style="margin-top:14px">
-        ${['Sekolah','Masjid','Rumah'].map((o,i) => `
-          <button class="choice-button" data-choice="${o}">
-            <span class="choice-letter">${'ABC'[i]}</span>
-            <span>${o}</span>
+        ${['Masjid', 'Sekolah', 'Rumah', 'Puskesmas'].map((option, index) => `
+          <button class="choice-button" data-choice="${option}">
+            <span class="choice-letter">${'ABCD'[index]}</span>
+            <span>${option}</span>
           </button>
         `).join('')}
       </div>
@@ -780,35 +873,38 @@ function renderStep(){
 
   $('#gameCard').innerHTML = html;
 
-  $('#gameCard').querySelectorAll('[data-choice]').forEach(btn => {
-    btn.addEventListener('click', () => selectChoice(btn));
+  $('#gameCard').querySelectorAll('[data-choice]').forEach(button => {
+    button.addEventListener('click', () => selectChoice(button));
   });
 
-  $('#gameCard').querySelectorAll('[data-kind]').forEach(btn => {
-    btn.addEventListener('click', () => classifyItem(btn.dataset.kind));
+  $('#gameCard').querySelectorAll('[data-kind]').forEach(button => {
+    button.addEventListener('click', () => classifyItem(button.dataset.kind));
   });
 
-  $('#gameCard').querySelectorAll('[data-sequence]').forEach(btn => {
-    btn.addEventListener('click', () => pickSequence(Number(btn.dataset.sequence),btn));
+  $('#gameCard').querySelectorAll('[data-sequence]').forEach(button => {
+    button.addEventListener('click', () => {
+      pickSequence(Number(button.dataset.sequence), button);
+    });
   });
 }
 
 // ========================================
-// PILIH JAWABAN
+// MEMILIH JAWABAN
 // ========================================
 
 function selectChoice(btn){
-  $('#gameCard').querySelectorAll('[data-choice]').forEach(b => {
-    b.classList.remove('selected');
+  $('#gameCard').querySelectorAll('[data-choice]').forEach(button => {
+    button.classList.remove('selected');
   });
 
   btn.classList.add('selected');
   selectedAnswer = btn.dataset.choice;
+
   $('#checkButton').disabled = false;
 }
 
 // ========================================
-// GAME KLASIFIKASI KARTU
+// GAME KLASIFIKASI
 // ========================================
 
 function classifyItem(kind){
@@ -820,29 +916,28 @@ function classifyItem(kind){
   const buttons = [...$('#gameCard').querySelectorAll('[data-kind]')];
 
   buttons.forEach(button => {
-    button.classList.remove('answer-correct','answer-wrong');
+    button.disabled = true;
+
+    if (button.dataset.kind === item.kind) {
+      button.classList.add('answer-correct');
+    }
+
+    if (button.dataset.kind === kind && kind !== item.kind) {
+      button.classList.add('answer-wrong');
+    }
   });
 
-  const chosenButton = buttons.find(button => button.dataset.kind === kind);
-  const correctButton = buttons.find(button => button.dataset.kind === item.kind);
   const feedback = $('#gameFeedback');
 
-  if(kind === item.kind){
+  if (kind === item.kind) {
     score += 10;
     correctAnswers++;
-
     playCorrectSound();
-
-    correctButton?.classList.add('answer-correct');
 
     feedback.textContent = `🎉 Benar! ${item.why}`;
     feedback.className = 'game-feedback good';
-  }
 
-  else {
-    chosenButton?.classList.add('answer-wrong');
-    correctButton?.classList.add('answer-correct');
-
+  } else {
     feedback.textContent = `Belum tepat. ${item.why}`;
     feedback.className = 'game-feedback bad';
   }
@@ -851,21 +946,25 @@ function classifyItem(kind){
 
   const next = idx + 1;
 
-  if(next < step.items.length){
-    card.dataset.index = next;
-    card.textContent = step.items[next].text;
+  if (next < step.items.length) {
+    window.setTimeout(() => {
+      card.dataset.index = next;
+      card.textContent = step.items[next].text;
 
-    $('#classifyProgress').textContent =
-      `Kartu ${next + 1} dari ${step.items.length}`;
-  }
+      $('#classifyProgress').textContent =
+        `Kartu ${next + 1} dari ${step.items.length}`;
 
-  else {
+      buttons.forEach(button => {
+        button.disabled = false;
+        button.classList.remove('answer-correct', 'answer-wrong');
+      });
+    }, 650);
+
+  } else {
     card.dataset.index = step.items.length;
     card.textContent = '🎉 Semua kartu sudah diperiksa!';
 
     $('#classifyProgress').textContent = 'Selesai!';
-
-    buttons.forEach(button => button.disabled = true);
 
     $('#checkButton').disabled = false;
     $('#checkButton').textContent = 'Lanjutkan →';
@@ -874,21 +973,22 @@ function classifyItem(kind){
 }
 
 // ========================================
-// GAME MENYUSUN CERITA
+// GAME SUSUN CERITA
 // ========================================
 
 function pickSequence(n,btn){
-  if(sequencePicks.includes(n)) return;
+  if (sequencePicks.includes(n) || sequencePicks.length >= 3) return;
 
   sequencePicks.push(n);
   btn.classList.add('picked');
 
-  btn.querySelector('.sequence-num').textContent = sequencePicks.length;
+  btn.querySelector('.sequence-num').textContent =
+    sequencePicks.length;
 
   $('#sequenceResult').textContent =
     `Urutan pilihan: ${sequencePicks.map(i => i + 1).join(' → ')}`;
 
-  if(sequencePicks.length === 3){
+  if (sequencePicks.length === 3) {
     $('#checkButton').disabled = false;
   }
 }
@@ -946,8 +1046,8 @@ function startBonusGame() {
 function checkAnswer(){
   const step = missions[currentSubject].steps[currentStep];
 
-  if(step.type === 'classify'){
-    if($('#checkButton').dataset.classifyDone === 'yes'){
+  if (step.type === 'classify') {
+    if ($('#checkButton').dataset.classifyDone === 'yes') {
       advanceStep();
     }
     return;
@@ -955,47 +1055,43 @@ function checkAnswer(){
 
   let isCorrect = false;
 
-  if(step.type === 'choice'){
+  if (step.type === 'choice') {
     isCorrect = Number(selectedAnswer) === step.answer;
   }
 
-  if(step.type === 'map'){
+  if (step.type === 'map') {
     isCorrect = selectedAnswer === step.answer;
   }
 
-  if(step.type === 'sequence'){
+  if (step.type === 'sequence') {
     isCorrect =
       sequencePicks.length === step.correct.length &&
-      sequencePicks.every((value,index) => value === step.correct[index]);
+      sequencePicks.every((value, index) => value === step.correct[index]);
   }
 
   const feedback = $('#gameFeedback');
 
-  if(isCorrect){
+  if (isCorrect) {
     score += 10;
     correctAnswers++;
-
     playCorrectSound();
 
     feedback.textContent =
-      `🎉 Tepat sekali! ${step.explain || 'Jawaban kamu benar!'}`;
+      `🎉 Hebat! ${step.explain || 'Jawaban kamu benar!'}`;
 
     feedback.className = 'game-feedback good';
-  }
 
-  else {
+  } else {
     feedback.textContent =
-      `Belum tepat. ${step.explain || 'Coba ingat kembali petunjuknya, ya!'}`;
+      `💪 Belum tepat. ${step.explain || 'Coba perhatikan kembali bacaan.'}`;
 
     feedback.className = 'game-feedback bad';
   }
 
   $('#liveScore').textContent = score;
 
-  // Warna hijau untuk jawaban benar.
-  // Warna merah untuk jawaban yang dipilih tetapi salah.
-
-  if(step.type === 'choice' || step.type === 'map'){
+  // TANDAI JAWABAN BENAR DAN SALAH.
+  if (step.type === 'choice' || step.type === 'map') {
     const choices = $('#gameCard').querySelectorAll('[data-choice]');
 
     choices.forEach(button => {
@@ -1007,25 +1103,23 @@ function checkAnswer(){
 
       button.disabled = true;
 
-      if(isCorrectOption){
+      if (isCorrectOption) {
         button.classList.add('correct');
       }
 
-      if(isSelected && !isCorrect){
+      if (isSelected && !isCorrect) {
         button.classList.add('wrong');
       }
     });
   }
 
-  if(step.type === 'sequence'){
-    $('#gameCard').querySelectorAll('[data-sequence]').forEach(button => {
-      button.disabled = true;
+  $('#gameCard').querySelectorAll('[data-sequence]').forEach(button => {
+    button.disabled = true;
 
-      if(isCorrect){
-        button.classList.add('correct-sequence');
-      }
-    });
-  }
+    if (isCorrect) {
+      button.classList.add('correct-sequence');
+    }
+  });
 
   $('#checkButton').disabled = false;
   $('#checkButton').textContent = 'Lanjutkan →';
@@ -1035,24 +1129,22 @@ function checkAnswer(){
 }
 
 // ========================================
-// LANJUT KE SOAL BERIKUTNYA
+// LANJUT SOAL
 // ========================================
 
 function advanceStep(){
   $('#checkButton').dataset.answered = '';
   $('#checkButton').dataset.classifyDone = '';
 
-  if(currentSubject === 'bahasa' && currentStep === 9){
+  if (currentSubject === 'bahasa' && currentStep === 9) {
     showQuizComplete();
     return;
   }
 
-  if(currentStep < missions[currentSubject].steps.length - 1){
+  if (currentStep < missions[currentSubject].steps.length - 1) {
     currentStep++;
     renderStep();
-  }
-
-  else {
+  } else {
     showResult();
   }
 }
@@ -1063,7 +1155,7 @@ function advanceStep(){
 
 function showResult(){
   const total = missions[currentSubject].steps.reduce(
-    (sum,step) => sum + (step.type === 'classify' ? step.items.length : 1),
+    (sum, step) => sum + (step.type === 'classify' ? step.items.length : 1),
     0
   );
 
@@ -1097,7 +1189,7 @@ function showResult(){
 }
 
 // ========================================
-// PETUNJUK SOAL
+// PETUNJUK
 // ========================================
 
 function showHint(){
@@ -1115,64 +1207,79 @@ function showHint(){
 }
 
 // ========================================
-// AKTIFKAN STYLE DAN TOMBOL
+// AKTIFKAN FITUR DAN TOMBOL
 // ========================================
 
 installAnswerFeedbackStyles();
 
-$('#startButton').addEventListener('click',() => showScreen('subjects'));
+$('#startButton').addEventListener('click', () => {
+  showScreen('subjects');
+});
 
 const homeNote = $('.how-card p');
 
-if(homeNote){
+if (homeNote) {
   homeNote.textContent =
-    'Pilih Bahasa Indonesia untuk mengerjakan 10 soal pilihan ganda terlebih dahulu. Setelah itu, game bonus akan terbuka. Pendidikan Pancasila memiliki misi permainan tersendiri.';
+    'Selesaikan dahulu soal ABC pada lembar latihan Bahasa Indonesia dan Pendidikan Pancasila. Setelah itu, pilih mata pelajaran dan kerjakan tantangan di dalam game.';
 }
 
 const bahasaCount = $('.bahasa-mission .mission-footer span');
 
-if(bahasaCount){
+if (bahasaCount) {
   bahasaCount.textContent = '10 soal + 3 game bonus';
 }
 
 const bahasaDesc = $('.bahasa-mission .mission-body p');
 
-if(bahasaDesc){
+if (bahasaDesc) {
   bahasaDesc.textContent =
     'Kerjakan 10 soal pilihan ganda, lalu lanjutkan dengan 3 game detektif kata.';
 }
 
-$('#homeButton').addEventListener('click',() => showScreen('home'));
+$('#homeButton').addEventListener('click', () => {
+  showScreen('home');
+});
 
-$('#brandHome').addEventListener('click',e => {
+$('#brandHome').addEventListener('click', e => {
   e.preventDefault();
   showScreen('home');
 });
 
-$('#backHome').addEventListener('click',() => showScreen('home'));
-$('#backGate').addEventListener('click',() => showScreen('home'));
-
-$('#doneBahasa').addEventListener('change',setGateState);
-$('#donePancasila').addEventListener('change',setGateState);
-
-$('#unlockButton').addEventListener('click',() => showScreen('subjects'));
-
-document.querySelectorAll('[data-subject]').forEach(btn => {
-  btn.addEventListener('click',() => startMission(btn.dataset.subject));
+$('#backHome').addEventListener('click', () => {
+  showScreen('home');
 });
 
-$('#exitGame').addEventListener('click',() => showScreen('subjects'));
+$('#backGate').addEventListener('click', () => {
+  showScreen('home');
+});
 
-$('#hintButton').addEventListener('click',showHint);
+$('#doneBahasa').addEventListener('change', setGateState);
+$('#donePancasila').addEventListener('change', setGateState);
 
-$('#checkButton').addEventListener('click',() => {
-  if($('#checkButton').dataset.transition === 'bonus'){
+$('#unlockButton').addEventListener('click', () => {
+  showScreen('subjects');
+});
+
+document.querySelectorAll('[data-subject]').forEach(button => {
+  button.addEventListener('click', () => {
+    startMission(button.dataset.subject);
+  });
+});
+
+$('#exitGame').addEventListener('click', () => {
+  showScreen('subjects');
+});
+
+$('#hintButton').addEventListener('click', showHint);
+
+$('#checkButton').addEventListener('click', () => {
+  if ($('#checkButton').dataset.transition === 'bonus') {
     $('#checkButton').dataset.transition = '';
     startBonusGame();
     return;
   }
 
-  if($('#checkButton').dataset.answered === 'yes'){
+  if ($('#checkButton').dataset.answered === 'yes') {
     advanceStep();
     return;
   }
@@ -1180,8 +1287,12 @@ $('#checkButton').addEventListener('click',() => {
   checkAnswer();
 });
 
-$('#replayButton').addEventListener('click',() => startMission(currentSubject));
+$('#replayButton').addEventListener('click', () => {
+  startMission(currentSubject);
+});
 
-$('#chooseOtherButton').addEventListener('click',() => showScreen('subjects'));
+$('#chooseOtherButton').addEventListener('click', () => {
+  showScreen('subjects');
+});
 
 setGateState();
