@@ -1,6 +1,7 @@
 
 const $ = (selector) => document.querySelector(selector);
 const screens = ['home','gate','subjects','game','result'];
+
 let currentSubject = null;
 let currentStep = 0;
 let score = 0;
@@ -13,15 +14,21 @@ let completed = { bahasa: false, pancasila: false };
 
 const missions = {
   bahasa: {
-    title: 'Detektif Kata', label: 'BAHASA INDONESIA', emoji: '🕵️‍♀️', color: 'bahasa',
-    intro: 'Jadilah detektif! Temukan ide pokok, bedakan fakta dan pendapat, lalu pecahkan rahasia cerita.',
+    title: 'Detektif Kata', label: 'BAHASA INDONESIA', emoji: '🕵️‍♀️',
     steps: [
-      {type:'choice', kicker:'PETUNJUK 1 • IDE POKOK', title:'Bacaan: Kelas Bersih, Belajar Nyaman', desc:'Siswa kelas 3 piket sebelum pelajaran. Mereka menyapu, menghapus papan tulis, dan membuang sampah. Kelas bersih membuat belajar nyaman. Apa ide pokok bacaan?', options:['Cara menghias kelas','Pentingnya menjaga kebersihan kelas','Kegiatan bermain saat istirahat'], answer:1, explain:'Benar! Seluruh bacaan menjelaskan pentingnya menjaga kebersihan kelas.', hint:'Cari hal yang paling banyak dibicarakan dalam bacaan.'},
-      {type:'classify', kicker:'PETUNJUK 2 • FAKTA ATAU PENDAPAT', title:'Periksa kalimat rahasia!', desc:'Pilih apakah kalimat di kartu merupakan fakta atau pendapat.', items:[{text:'Di dalam kotak ada dua roti.',kind:'fact',why:'Jumlah roti dapat dihitung dan dibuktikan.'},{text:'Menurutku, membawa bekal lebih baik.',kind:'opinion',why:'Ada kata “menurutku” yang menunjukkan pendapat.'},{text:'Nisa membawa nasi, telur, sayur, dan buah.',kind:'fact',why:'Informasi ini disebutkan langsung dalam bacaan.'}], hint:'Fakta bisa dibuktikan. Pendapat berisi pikiran atau penilaian seseorang.'},
-      {type:'choice', kicker:'PETUNJUK 3 • MAKNA KATA', title:'Apa arti “pantang menyerah”?', desc:'Raka tetap berlatih naik sepeda meskipun pernah terjatuh. Ia terus mencoba sampai berhasil.', options:['Tidak mudah putus asa','Tidak mau belajar','Takut mencoba lagi'], answer:0, explain:'Tepat! Pantang menyerah berarti terus berusaha dan tidak mudah putus asa.', hint:'Raka tetap mencoba walaupun sempat gagal.'},
-      {type:'sequence', kicker:'PETUNJUK 4 • URUTAN CERITA', title:'Susun perjalanan Raka!', desc:'Ketuk kartu sesuai urutan kejadian dari awal sampai akhir.', items:['Raka berhasil mengendarai sepeda sendiri.','Raka terjatuh saat mencoba naik sepeda.','Raka bangkit dan berlatih lagi setiap sore.'], correct:[1,2,0], hint:'Mulai dari kejadian pertama, lalu usaha Raka, dan terakhir hasilnya.'},
-      {type:'choice', kicker:'PETUNJUK 5 • PESAN MORAL', title:'Apa pesan dari fabel Kelinci dan Kura-kura?', desc:'Kura-kura membantu Kelinci yang terjerat jaring. Setelah bebas, mereka berjanji saling menolong.', options:['Kita harus saling menolong','Kita boleh meninggalkan teman','Kita tidak perlu berhati-hati'], answer:0, explain:'Benar! Cerita mengajarkan kita untuk saling menolong dan berhati-hati.', hint:'Ingat tindakan Kura-kura kepada Kelinci.'},
-      {type:'choice', kicker:'PETUNJUK 6 • SEBAB DAN AKIBAT', title:'Mengapa air sungai meluap?', desc:'Warga membuang sampah ke sungai. Sampah menumpuk dan menyumbat aliran air. Saat hujan deras, air meluap.', options:['Karena warga menanam pohon','Karena sampah menyumbat aliran air','Karena sungai dibersihkan'], answer:1, explain:'Hebat! Sampah yang menyumbat aliran air menyebabkan air meluap saat hujan.', hint:'Cari penyebab yang disebutkan sebelum kalimat “air sungai meluap”.'}
+      {stage:'quiz',type:'choice',kicker:'SOAL 1 • MEMAHAMI BACAAN',title:'Apa cerita utama Rani dan teman-temannya?',passage:'Saat istirahat, Rani dan teman-temannya bermain engklek di halaman sekolah. Mereka menggambar petak dengan kapur. Ketika Dito terjatuh, Rani segera membantunya.',scene:'🧒🏻 🎯 🧒🏽',sceneLabel:'Bermain engklek bersama teman',options:['Kegiatan belajar di dalam kelas','Pengalaman bermain engklek bersama teman','Perlombaan olahraga antarkelas','Kegiatan membersihkan halaman sekolah'],answer:1,explain:'Tepat! Bacaan menceritakan pengalaman Rani dan teman-temannya bermain engklek.',hint:'Pikirkan kegiatan yang paling banyak diceritakan dalam bacaan.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 2 • SIKAP BAIK',title:'Apa sikap Rani ketika melihat Dito terjatuh?',passage:'Dito terjatuh saat bermain engklek. Rani segera menghampiri Dito dan membantunya berdiri.',scene:'🤝 🩹 😊',sceneLabel:'Teman saling membantu',options:['Tidak peduli terhadap teman','Ingin segera memenangkan permainan','Senang melihat teman mengalami kesulitan','Peduli dan suka menolong teman'],answer:3,explain:'Benar! Rani menunjukkan sikap peduli karena segera membantu Dito.',hint:'Perhatikan tindakan Rani setelah Dito terjatuh.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 3 • KATA KERJA',title:'Mana kata yang menunjukkan kegiatan?',passage:'Ibu menyiram tanaman di halaman setiap pagi.',scene:'👩🏻‍🌾 💧 🪴',sceneLabel:'Ibu sedang menyiram tanaman',options:['Ibu','Menyiram','Tanaman','Halaman'],answer:1,explain:'Hebat! “Menyiram” menunjukkan kegiatan yang dilakukan Ibu.',hint:'Kata kerja menjelaskan apa yang sedang dilakukan seseorang.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 4 • TANDA BACA',title:'Kalimat tanya yang ditulis dengan benar adalah ...',passage:'Ingat, kalimat tanya diakhiri dengan tanda tanya (?).',scene:'❓ 💬 📚',sceneLabel:'Tanda tanya membantu kita bertanya',options:['Siapa nama teman barumu?','Siapa nama teman barumu.','Siapa nama teman barumu!','siapa nama teman barumu?'],answer:0,explain:'Betul! Kalimat tanya diakhiri tanda tanya dan diawali huruf kapital.',hint:'Pilih kalimat yang memakai huruf kapital dan tanda tanya.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 5 • KALIMAT AJAKAN',title:'Kalimat yang mengajak teman bermain adalah ...',passage:'Kamu ingin mengajak teman bermain bersama di halaman sekolah.',scene:'👧🏻 🙋🏻‍♂️ ⚽',sceneLabel:'Mengajak teman bermain bersama',options:['Aku bermain di halaman sekolah kemarin.','Mengapa kamu tidak bermain?','Ayo, kita bermain bersama di halaman sekolah!','Halaman sekolah sangat luas.'],answer:2,explain:'Ya! Kata “Ayo” menunjukkan ajakan untuk melakukan sesuatu bersama.',hint:'Cari kalimat yang menggunakan kata ajakan.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 6 • SIKAP SAAT BERMAIN',title:'Sikap baik saat bermain ditunjukkan oleh nomor ...',passage:'(1) Menunggu giliran.  (2) Mengejek teman yang kalah.  (3) Mengikuti aturan permainan.  (4) Memaksakan kehendak agar selalu menang.',scene:'🎲 👦🏻 👧🏽 ⭐',sceneLabel:'Bermain dengan tertib dan gembira',options:['(1) dan (2)','(1) dan (3)','(2) dan (4)','(3) dan (4)'],answer:1,explain:'Tepat! Menunggu giliran dan mengikuti aturan membuat permainan menyenangkan.',hint:'Pilih dua tindakan yang menghargai teman dan aturan.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 7 • MAKNA KATA',title:'Apa arti kata “erat” pada kalimat ini?',passage:'“Persahabatan Nisa dan Riko semakin erat karena selalu saling membantu.”',scene:'✏️ 🤝 💛',sceneLabel:'Persahabatan yang semakin dekat',options:['Mudah terpisah','Sering bertengkar','Semakin dekat dan akrab','Jarang bertemu'],answer:2,explain:'Benar! Persahabatan yang erat berarti hubungan mereka semakin dekat dan akrab.',hint:'Nisa dan Riko sering saling membantu. Bagaimana hubungan mereka?'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 8 • MENGHARGAI PENDAPAT',title:'Apa sikap terbaik saat berbeda pendapat?',passage:'Rina ingin memakai gambar bunga untuk poster. Sinta mengusulkan gambar pohon.',scene:'🌸 🖼️ 🌳',sceneLabel:'Dua teman menyampaikan ide',options:['Mendengarkan pendapat Sinta dan mendiskusikan pilihan terbaik','Memaksa Sinta mengikuti pendapat Rina','Meninggalkan kelompok karena tidak setuju','Mengejek gambar yang diusulkan Sinta'],answer:0,explain:'Bagus! Kita perlu mendengarkan pendapat teman dan berdiskusi untuk mencari pilihan terbaik.',hint:'Dalam kelompok, semua anggota perlu didengarkan.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 9 • PERCAYA DIRI',title:'Apa arti percaya diri?',passage:'Dimas merasa gugup sebelum lomba membaca puisi. Ia tetap berlatih dan berani tampil.',scene:'🎤 👦🏻 🌟',sceneLabel:'Berani tampil membaca puisi',options:['Merasa diri paling hebat daripada orang lain','Tidak mau menerima saran orang lain','Selalu meminta orang lain mengerjakan tugas','Yakin terhadap kemampuan diri sendiri'],answer:3,explain:'Tepat! Percaya diri berarti yakin terhadap kemampuan diri sendiri.',hint:'Dimas tetap berani mencoba meskipun merasa gugup.'},
+      {stage:'quiz',type:'choice',kicker:'SOAL 10 • SIFAT RAMAH',title:'Orang yang ramah biasanya ...',passage:'Lala menyapa tetangga, tersenyum, dan senang membantu teman.',scene:'😊 👋 🧒🏻',sceneLabel:'Lala menyapa dan membantu teman',options:['Suka membentak orang lain','Tidak mau berbicara dengan siapa pun','Bersikap baik dan menyenangkan saat berinteraksi','Hanya bersikap baik kepada teman dekat'],answer:2,explain:'Hebat! Orang ramah bersikap baik dan menyenangkan kepada orang lain.',hint:'Perhatikan cara Lala menyapa dan membantu orang lain.'},
+      {stage:'bonus',type:'classify',kicker:'GAME BONUS 1 • PILIH KALIMAT',title:'Masukkan kalimat ke kotak yang tepat!',desc:'Baca setiap kartu. Pilih apakah kalimat itu merupakan ajakan atau bukan ajakan.',scene:'📣 💬 🎈',sceneLabel:'Ayo kenali kalimat ajakan',labels:['📣 Kalimat ajakan','💬 Bukan ajakan'],kinds:['invite','not-invite'],items:[{text:'Ayo, kita bermain bersama!',kind:'invite',why:'Kata “Ayo” menunjukkan ajakan.'},{text:'Aku membawa dua pensil.',kind:'not-invite',why:'Kalimat ini hanya memberi informasi.'},{text:'Mari, kita membersihkan kelas bersama-sama!',kind:'invite',why:'Kata “Mari” menunjukkan ajakan.'}],hint:'Kalimat ajakan biasanya memakai kata ayo atau mari.'},
+      {stage:'bonus',type:'sequence',kicker:'GAME BONUS 2 • SUSUN CERITA',title:'Susun persiapan Dimas sebelum lomba!',desc:'Ketuk kartu dari kejadian pertama sampai terakhir.',scene:'🎤 🏅 📖',sceneLabel:'Dimas berlatih untuk lomba membaca puisi',items:['Dimas berhasil membaca puisi dengan baik.','Dimas merasa gugup karena belum pernah ikut lomba.','Dimas berlatih di rumah dan meminta masukan dari kakaknya.'],correct:[1,2,0],explain:'Urutan yang benar: Dimas gugup, lalu berlatih, kemudian tampil membaca puisi.',hint:'Mulailah dari perasaan Dimas sebelum berlatih.'},
+      {stage:'bonus',type:'choice',kicker:'GAME BONUS 3 • KATA PENYEMANGAT',title:'Pilih kalimat penyemangat terbaik!',desc:'Temanmu akan mengikuti lomba membaca puisi. Apa yang sebaiknya kamu katakan?',scene:'👏 🌈 🧒🏻',sceneLabel:'Memberi semangat kepada teman',options:['Jangan sampai kamu kalah, ya!','Sepertinya kamu tidak akan menang.','Semangat! Berusahalah sebaik mungkin. Kami mendukungmu!','Kalau gagal, jangan ikut lomba lagi.'],answer:2,explain:'Betul! Kalimat itu memberi semangat dan dukungan kepada teman.',hint:'Pilih kalimat yang membuat teman merasa didukung.'}
     ]
   },
   pancasila: {
@@ -70,16 +77,23 @@ function startMission(subject){
 function renderStep(){
   const mission = missions[currentSubject];
   const step = mission.steps[currentStep];
-
   selectedAnswer = null;
   selectedClass = null;
   sequencePicks = [];
   hintUsed = false;
 
-  $('#gameSubjectLabel').textContent = mission.label;
+  const isBahasa = currentSubject === 'bahasa';
+  const isQuiz = isBahasa && step.stage === 'quiz';
+  const isBonus = isBahasa && step.stage === 'bonus';
+  const quizIndex = currentStep + 1;
+  const bonusIndex = currentStep - 10 + 1;
+  const phaseTotal = isQuiz ? 10 : (isBonus ? mission.steps.length - 10 : mission.steps.length);
+
+  $('#gameSubjectLabel').textContent = isQuiz ? 'SOAL ABC • BAHASA INDONESIA' : (isBonus ? 'GAME BONUS • DETEKTIF KATA' : mission.label);
   $('#liveScore').textContent = score;
-  $('#gameProgressBar').style.width = `${(currentStep/mission.steps.length)*100}%`;
-  $('#gameProgressText').textContent = `Tantangan ${currentStep+1} dari ${mission.steps.length}`;
+  $('#gameProgressBar').style.width = `${((isQuiz ? quizIndex : (isBonus ? bonusIndex : currentStep+1))/phaseTotal)*100}%`;
+  $('#gameProgressText').textContent = isQuiz ? `Soal ${quizIndex} dari 10` : (isBonus ? `Game bonus ${bonusIndex} dari ${phaseTotal}` : `Misi ${currentStep+1} dari ${mission.steps.length}`);
+
   $('#gameFeedback').textContent = '';
   $('#gameFeedback').className = 'game-feedback';
   $('#hintButton').disabled = false;
@@ -87,18 +101,38 @@ function renderStep(){
   $('#checkButton').disabled = true;
   $('#checkButton').dataset.answered = '';
   $('#checkButton').dataset.classifyDone = '';
+  $('#checkButton').dataset.transition = '';
   $('#checkButton').textContent = 'Periksa jawaban →';
 
-  let html = `<span class="challenge-kicker">${step.kicker}</span><h2 class="challenge-title">${step.title}</h2><p class="challenge-desc">${step.desc}</p>`;
+  let html = '';
+
+  if (step.scene) {
+    html += `<div class="kid-scene"><div class="kid-scene-emoji">${step.scene}</div><div class="kid-scene-caption">${step.sceneLabel || 'Ayo belajar sambil bermain!'}</div><span class="scene-sparkle sparkle-one">✦</span><span class="scene-sparkle sparkle-two">★</span></div>`;
+  }
+
+  html += `<span class="challenge-kicker">${step.kicker}</span><h2 class="challenge-title">${step.title}</h2>`;
+
+  if (step.passage) {
+    html += `<div class="reading-snippet"><strong>📖 Bacaan singkat</strong><p>${step.passage}</p></div>`;
+  }
+
+  if (step.desc) {
+    html += `<p class="challenge-desc">${step.desc}</p>`;
+  }
 
   if(step.type==='choice'){
-    html += `<div class="choice-grid">${step.options.map((o,i)=>`<button class="choice-button" data-choice="${i}"><span class="choice-letter">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
+    html += `<div class="choice-grid">${step.options.map((o,i)=>`<button class="choice-button" data-choice="${i}"><span class="choice-letter">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
   } else if(step.type==='classify'){
-    html += `<div class="classify-area"><div class="classify-card" id="classifyCard">${step.items[0].text}</div><button class="bucket-button ${currentSubject==='bahasa'?'fact':'right'}" data-kind="${currentSubject==='bahasa'?'fact':'right'}">${currentSubject==='bahasa'?'🔎 Fakta':'🎁 Hak'}</button><button class="bucket-button ${currentSubject==='bahasa'?'opinion':'duty'}" data-kind="${currentSubject==='bahasa'?'opinion':'duty'}">${currentSubject==='bahasa'?'💭 Pendapat':'🧹 Kewajiban'}</button></div><p class="map-caption" id="classifyProgress">Kartu 1 dari ${step.items.length}</p>`;
+    const firstLabel = step.labels ? step.labels[0] : (currentSubject==='bahasa'?'🔎 Fakta':'🎁 Hak');
+    const secondLabel = step.labels ? step.labels[1] : (currentSubject==='bahasa'?'💭 Pendapat':'🧹 Kewajiban');
+    const firstKind = step.kinds ? step.kinds[0] : (currentSubject==='bahasa'?'fact':'right');
+    const secondKind = step.kinds ? step.kinds[1] : (currentSubject==='bahasa'?'opinion':'duty');
+
+    html += `<div class="classify-area"><div class="classify-card" id="classifyCard" data-index="0">${step.items[0].text}</div><button class="bucket-button ${firstKind}" data-kind="${firstKind}">${firstLabel}</button><button class="bucket-button ${secondKind}" data-kind="${secondKind}">${secondLabel}</button></div><p class="map-caption" id="classifyProgress">Kartu 1 dari ${step.items.length}</p>`;
   } else if(step.type==='sequence'){
     html += `<div class="sequence-list">${step.items.map((o,i)=>`<button class="sequence-choice" data-sequence="${i}"><span class="sequence-num">${i+1}</span><span>${o}</span></button>`).join('')}</div><div class="sequence-result" id="sequenceResult">Urutan pilihan: belum ada. Ketuk 3 kartu sesuai urutan cerita.</div>`;
   } else if(step.type==='map'){
-    html += `<div class="map-board"><div class="map-cell"><span><span class="map-emoji">🏫</span>Sekolah</span></div><div class="map-cell highlight"><span><span class="map-emoji">🌳</span>Taman</span></div><div class="map-cell"><span><span class="map-emoji">🕌</span>Masjid</span></div><div class="map-cell"><span><span class="map-emoji">🏠</span>Rumah</span></div><div class="map-cell"><span><span class="map-emoji">🚩</span>Pos ronda</span></div><div class="map-cell"><span><span class="map-emoji">🏥</span>Puskesmas</span></div></div><p class="map-caption">⬆️ Utara di atas • Timur di kanan</p><div class="choice-grid" style="margin-top:14px">${['Sekolah','Masjid','Rumah'].map((o,i)=>`<button class="choice-button" data-choice="${o}"><span class="choice-letter">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
+    html += `<div class="map-board"><div class="map-cell"><span><span class="map-emoji">🏫</span>Sekolah</span></div><div class="map-cell highlight"><span><span class="map-emoji">🌳</span>Taman</span></div><div class="map-cell"><span><span class="map-emoji">🕌</span>Masjid</span></div><div class="map-cell"><span><span class="map-emoji">🏠</span>Rumah</span></div><div class="map-cell"><span><span class="map-emoji">🚩</span>Pos ronda</span></div><div class="map-cell"><span><span class="map-emoji">🏥</span>Puskesmas</span></div></div><p class="map-caption">⬆️ Utara di atas • Timur di kanan</p><div class="choice-grid" style="margin-top:14px">${['Sekolah','Masjid','Rumah'].map((o,i)=>`<button class="choice-button" data-choice="${o}"><span class="choice-letter">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
   }
 
   $('#gameCard').innerHTML = html;
@@ -111,7 +145,7 @@ function selectChoice(btn){
   $('#gameCard').querySelectorAll('[data-choice]').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
   selectedAnswer = btn.dataset.choice;
-  $('#checkButton').disabled = false;
+  $('#checkButton').disabled=false;
 }
 
 function classifyItem(kind){
@@ -157,6 +191,25 @@ function pickSequence(n,btn){
   if(sequencePicks.length===3) $('#checkButton').disabled=false;
 }
 
+function showQuizComplete() {
+  $('#gameSubjectLabel').textContent = '10 SOAL SELESAI • GAME BONUS';
+  $('#gameProgressBar').style.width = '100%';
+  $('#gameProgressText').textContent = 'Hebat! Semua soal ABC selesai.';
+  $('#gameCard').innerHTML = `<div class="bonus-unlock"><div class="bonus-unlock-art">🎉 🕵️‍♀️ ⭐</div><span class="challenge-kicker">KAMU BERHASIL!</span><h2 class="challenge-title">10 soal sudah selesai!</h2><p class="challenge-desc">Hebat sekali! Sekarang waktunya bermain. Selesaikan 3 game bonus untuk mengumpulkan lebih banyak bintang.</p><div class="bonus-reward">🔓 <strong>Game Detektif Kata terbuka!</strong></div></div>`;
+  $('#gameFeedback').textContent = 'Tarik napas, minum sedikit air, lalu siap-siap bermain!';
+  $('#gameFeedback').className = 'game-feedback good';
+  $('#hintButton').disabled = true;
+  $('#checkButton').disabled = false;
+  $('#checkButton').textContent = 'Mulai game bonus →';
+  $('#checkButton').dataset.transition = 'bonus';
+  $('#checkButton').dataset.answered = '';
+}
+
+function startBonusGame() {
+  currentStep = 10;
+  renderStep();
+}
+
 function checkAnswer(){
   const step=missions[currentSubject].steps[currentStep];
 
@@ -168,6 +221,7 @@ function checkAnswer(){
   }
 
   let isCorrect=false;
+
   if(step.type==='choice') isCorrect=Number(selectedAnswer)===step.answer;
   if(step.type==='map') isCorrect=selectedAnswer===step.answer;
   if(step.type==='sequence') isCorrect=sequencePicks.every((v,i)=>v===step.correct[i]);
@@ -185,7 +239,17 @@ function checkAnswer(){
   }
 
   $('#liveScore').textContent=score;
-  $('#gameCard').querySelectorAll('[data-choice],[data-sequence]').forEach(b=>b.disabled=true);
+
+  if (step.type === 'choice') {
+    const choices = $('#gameCard').querySelectorAll('[data-choice]');
+    choices.forEach((button, index) => {
+      button.disabled = true;
+      if (index === step.answer) button.classList.add('correct');
+      if (button.classList.contains('selected') && !isCorrect) button.classList.add('wrong');
+    });
+  }
+
+  $('#gameCard').querySelectorAll('[data-sequence]').forEach(button => button.disabled = true);
   $('#checkButton').disabled=false;
   $('#checkButton').textContent='Lanjutkan →';
   $('#hintButton').disabled=true;
@@ -195,6 +259,11 @@ function checkAnswer(){
 function advanceStep(){
   $('#checkButton').dataset.answered='';
   $('#checkButton').dataset.classifyDone='';
+
+  if (currentSubject === 'bahasa' && currentStep === 9) {
+    showQuizComplete();
+    return;
+  }
 
   if(currentStep < missions[currentSubject].steps.length-1){
     currentStep++;
@@ -214,7 +283,7 @@ function showResult(){
   $('#resultTitle').textContent=stars===3?'Detektif hebat!':'Misi berhasil!';
   $('#resultMessage').textContent=stars===3?'Kamu menyelesaikan misi dengan sangat baik!':stars===2?'Bagus! Terus berlatih agar makin hebat.':'Kamu sudah berani mencoba. Ayo belajar lagi!';
   $('#resultStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
-  $('#finalScore').textContent=percent;
+  $('#finalScore').textContent=score;
   $('#correctCount').textContent=correctAnswers;
   $('#challengeCount').textContent=total;
   $('#accuracyCount').textContent=`${percent}%`;
@@ -230,24 +299,43 @@ function showHint(){
   $('#hintButton').disabled=true;
 }
 
-$('#startButton').addEventListener('click',()=>showScreen('gate'));
+$('#startButton').addEventListener('click',()=>showScreen('subjects'));
+
+const homeNote = $('.how-card p');
+if (homeNote) {
+  homeNote.textContent = 'Pilih Bahasa Indonesia untuk mengerjakan 10 soal pilihan ganda terlebih dahulu. Setelah itu, game bonus akan terbuka. Pendidikan Pancasila memiliki misi permainan tersendiri.';
+}
+
+const bahasaCount = $('.bahasa-mission .mission-footer span');
+if (bahasaCount) bahasaCount.textContent = '10 soal + 3 game bonus';
+
+const bahasaDesc = $('.bahasa-mission .mission-body p');
+if (bahasaDesc) bahasaDesc.textContent = 'Kerjakan 10 soal pilihan ganda, lalu lanjutkan dengan 3 game detektif kata.';
+
 $('#homeButton').addEventListener('click',()=>showScreen('home'));
 $('#brandHome').addEventListener('click',e=>{e.preventDefault();showScreen('home')});
 $('#backHome').addEventListener('click',()=>showScreen('home'));
-$('#backGate').addEventListener('click',()=>showScreen('gate'));
+$('#backGate').addEventListener('click',()=>showScreen('home'));
 $('#doneBahasa').addEventListener('change',setGateState);
 $('#donePancasila').addEventListener('change',setGateState);
 $('#unlockButton').addEventListener('click',()=>showScreen('subjects'));
 document.querySelectorAll('[data-subject]').forEach(btn=>btn.addEventListener('click',()=>startMission(btn.dataset.subject)));
 $('#exitGame').addEventListener('click',()=>showScreen('subjects'));
 $('#hintButton').addEventListener('click',showHint);
+
 $('#checkButton').addEventListener('click',()=>{
+  if ($('#checkButton').dataset.transition === 'bonus') {
+    $('#checkButton').dataset.transition = '';
+    startBonusGame();
+    return;
+  }
   if($('#checkButton').dataset.answered==='yes'){
     advanceStep();
     return;
   }
   checkAnswer();
 });
+
 $('#replayButton').addEventListener('click',()=>startMission(currentSubject));
 $('#chooseOtherButton').addEventListener('click',()=>showScreen('subjects'));
 setGateState();
